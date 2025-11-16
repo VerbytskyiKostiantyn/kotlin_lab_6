@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#DDDDDD"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <Button
+                android:id="@+id/btn1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Кнопка 1" />
+
+            <FrameLayout
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginLeft="10dp"
+                android:background="#AAAAAA">
+
+                <TextView
+                    android:id="@+id/frameText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="Frame 1" />
+
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="78dp"
+                android:layout_height="match_parent"
+                android:background="#DC7070">
+
+                <TextView
+                    android:id="@+id/frameText2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:text="Frame 2" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/relativeBlock"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#CCCCCC"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:id="@+id/relText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Text"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"/>
+
+            <Button
+                android:id="@+id/relBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Кнопка 2"
+                android:layout_alignParentRight="true"/>
+        </RelativeLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constBlock"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="#E3F2FD"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/Text2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Text 2"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <Button
+                android:id="@+id/button4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Button"
+                app:layout_constraintTop_toBottomOf="@id/Text2"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <FrameLayout
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="#AAAAAA"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/frameText3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="Frame 3"
+                    />
+
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/task5Layout"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="#E3F2FD"
+            android:layout_marginTop="16dp"
+            android:padding="8dp">
+
+            <!-- Ланцюжки -->
+            <Button
+                android:id="@+id/chain1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="1"/>
+
+            <Button
+                android:id="@+id/chain2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="2"/>
+
+            <!-- Бар'єр -->
+            <TextView
+                android:id="@+id/barrierText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Текст"
+                android:textSize="16sp"/>
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="end"
+                app:constraint_referenced_ids="barrierText"/>
+
+            <Button
+                android:id="@+id/barrierBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Бар'єр"/>
+
+            <!-- Група -->
+            <TextView
+                android:id="@+id/groupItem1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Група 1"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/groupItem2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Група 2"
+                android:textSize="16sp"/>
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/myGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="groupItem1, groupItem2"/>
+
+            <!-- Circle -->
+            <View
+                android:id="@+id/centerCircle"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/circle_center"/>
+
+            <View
+                android:id="@+id/orbitCircle"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/circle_orbit"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+</ScrollView>
